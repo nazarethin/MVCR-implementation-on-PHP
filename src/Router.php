@@ -1,17 +1,21 @@
 <?php
 
-require_once("View.php");
+require_once("view/View.php");
+require_once("control/Controller.php");
 
 class Router {
     public function main() {
 
         $view = new View();
+        $controller = new Controller($view);
 
-        echo "Hello world";
+        //echo "Hello world";
 
-        $view->prepareTestPage();
+        //$view->prepareTestPage();
 
-        $view->prepareAnimalPage("Médor", "chien");
+        //$view->prepareAnimalPage("Médor", "chien");
+
+        $controller->showInformation("denver");
 
         $view->render();
     }
