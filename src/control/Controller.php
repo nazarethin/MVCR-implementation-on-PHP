@@ -1,6 +1,7 @@
 <?php
 
 require_once("view/View.php");
+require_once("model/Animal.php");
 
 class Controller {
     private View $view;
@@ -9,17 +10,17 @@ class Controller {
     function __construct(View $view) {
         $this->view = $view;
         $this->animalsTab = array(
-	        'medor' => array('Médor', 'chien'),
-	        'felix' => array('Félix', 'chat'),
-	        'denver' => array('Denver', 'dinosaure'),
+	        'medor' => new Animal('Médor', 'chien', 5),
+	        'felix' => new Animal('Félix', 'chat', 3),
+	        'denver' => new Animal('Denver', 'dinosaure', 1000000),
         );
     }
 
-    public function showInformation($id) {
-	    $this->view->prepareAnimalPage("Médor", "chien");
+    public function showInformation($id): void {
+	    //$this->view->prepareAnimalPage("Médor", "chien");
         if(array_key_exists($id, $this->animalsTab)) {
-            [$name, $species] = $this->animalsTab[$id];
-            $this->view->prepareAnimalPage($name, $species);
+            $animal = $this->animalsTab[$id];
+            $this->view->prepareAnimalPage($animal);
         } else {
             $this->view->prepareUnknownAnimalPage($id);
         }

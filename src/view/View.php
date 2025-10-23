@@ -1,5 +1,7 @@
 <?php
 
+require_once("model/Animal.php");
+
 class View {
     public string $title;
     public string $content;
@@ -25,9 +27,11 @@ class View {
         $this->content = "<p>Ceci est une page de test.</p>";
     }
 
-    public function prepareAnimalPage($name, $species): void {
-        $this->title = "Page sur $name";
-        $this->content = "<p>$name est un animal de l'espèce $species.</p>";
+    public function prepareAnimalPage(Animal $animal): void {
+        $this->title = "Page sur " . htmlspecialchars($animal->getName());
+        $this->content = "<p>" . htmlspecialchars($animal->getName()) .
+                         " est un animal de l'espèce " . htmlspecialchars($animal->getSpecies()) .
+                         " et il a " . htmlspecialchars($animal->getAge()) . " ans.</p>";
     }
 
     public function prepareUnknownAnimalPage(string $id): void {
