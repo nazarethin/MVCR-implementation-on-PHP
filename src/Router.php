@@ -4,6 +4,9 @@ require_once("view/View.php");
 require_once("control/Controller.php");
 
 class Router {
+    public function getAnimalURL(string $id): string {
+            return "site.php?id=" . urlencode($id);
+        }
     public function main() {
 
         $view = new View();
@@ -14,7 +17,7 @@ class Router {
         //$view->prepareTestPage();
 
         //$view->prepareAnimalPage("Médor", "chien");
-        
+
         // Récupérer le paramètre id de l'URL
         $id = $_GET['id'] ?? null;
 
@@ -26,7 +29,17 @@ class Router {
             $view->prepareTestPage();
         }
 
-        $controller->showInformation("denver");
+        $action = $_GET['action'] ?? null;
+
+        if ($action === 'liste') {
+            $controller->showList($this);
+        } elseif ($id !== null) {
+            $controller->showInformation($id);
+        } else {
+            $view->prepareTestPage(); // page d'accueil par défaut
+        }
+
+        //$controller->showInformation("denver");
 
         $view->render();
     }

@@ -34,8 +34,23 @@ class View {
                          " et il a " . htmlspecialchars($animal->getAge()) . " ans.</p>";
     }
 
+    public function prepareListPage(array $animals, Router $router): void {
+        $this->title = "Liste des animaux";
+        $this->content = "<ul>";
+
+        foreach ($animals as $id => $animal) {
+            // Chaque nom devient un lien vers la page de l'animal
+            $url = $router->getAnimalURL($id);
+            $this->content .= "<li><a href='" . htmlspecialchars($url) . "'>" 
+                          . htmlspecialchars($animal->getName()) . "</a></li>";
+        }
+
+        $this->content .= "</ul>";
+    }
+
+
     public function prepareUnknownAnimalPage(string $id): void {
         $this->title = "Erreur : animal inconnu";
         $this->content = "<p>Aucun animal trouvé pour l’identifiant : " . htmlspecialchars($id) . "</p>";
-}
+    }
 }

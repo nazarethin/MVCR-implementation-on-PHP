@@ -26,6 +26,11 @@ class Controller {
         }
     }
 
+    public function showList(Router $router): void {
+        $this->view->prepareListPage($this->animalsTab, $router);
+    }
+
+
     function get_name() {
         return $this->view;
     }
