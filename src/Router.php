@@ -7,10 +7,10 @@ class Router {
     public function getAnimalURL(string $id): string {
             return "site.php?id=" . urlencode($id);
         }
-    public function main() {
+    public function main(AnimalStorage $storage) {
 
         $view = new View();
-        $controller = new Controller($view);
+        $controller = new Controller($view, $storage);
 
         //echo "Hello world";
 

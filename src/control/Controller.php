@@ -2,24 +2,20 @@
 
 require_once("view/View.php");
 require_once("model/Animal.php");
+require_once("model/AnimalStorage.php");
 
 class Controller {
     private View $view;
-    private $animalsTab;
+    private AnimalStorage $storage;
 
-    function __construct(View $view) {
+    public function __construct(View $view, AnimalStorage $storage) {
         $this->view = $view;
-        $this->animalsTab = array(
-	        'medor' => new Animal('Médor', 'chien', 5),
-	        'felix' => new Animal('Félix', 'chat', 3),
-	        'denver' => new Animal('Denver', 'dinosaure', 1000000),
-        );
+        $this->storage = $storage;
     }
 
-    public function showInformation($id): void {
-	    //$this->view->prepareAnimalPage("Médor", "chien");
-        if(array_key_exists($id, $this->animalsTab)) {
-            $animal = $this->animalsTab[$id];
+    public function showInformation(string $id): void {
+        $animal = $this->storage->read($id);
+        if ($animal) {
             $this->view->prepareAnimalPage($animal);
         } else {
             $this->view->prepareUnknownAnimalPage($id);
@@ -27,11 +23,11 @@ class Controller {
     }
 
     public function showList(Router $router): void {
-        $this->view->prepareListPage($this->animalsTab, $router);
+        $animals = $this->storage->readAll();
+        $this->view->prepareListPage($animals, $router);
     }
 
-
-    function get_name() {
+    function getView(): View {
         return $this->view;
     }
 }
