@@ -8,18 +8,30 @@ class View {
 
     // Méthode qui affiche une page HTML complète
     public function render(): void {
-        echo "<!DOCTYPE html>
+    echo "<!DOCTYPE html>
 <html lang='fr'>
 <head>
     <meta charset='UTF-8'>
-    <title>{$this->title}</title>
+    <title>" . htmlspecialchars($this->title) . "</title>
 </head>
-<body>
-    <h1>{$this->title}</h1>
-    <div>{$this->content}</div>
+<body>";
+
+    // Display menu
+    if (!empty($this->menu)) {
+        echo "<nav><ul>";
+        foreach ($this->menu as $url => $text) {
+            echo "<li><a href='" . htmlspecialchars($url) . "'>" . htmlspecialchars($text) . "</a></li>";
+        }
+        echo "</ul></nav>";
+    }
+
+    // Display page content
+    echo "<h1>" . htmlspecialchars($this->title) . "</h1>
+          <div>" . $this->content . "</div>
 </body>
 </html>";
-    }
+}
+
 
     
     public function prepareTestPage(): void {
@@ -53,4 +65,10 @@ class View {
         $this->title = "Erreur : animal inconnu";
         $this->content = "<p>Aucun animal trouvé pour l’identifiant : " . htmlspecialchars($id) . "</p>";
     }
+
+    public function prepareDebugPage($variable): void {
+        $this->title = 'Debug';
+        $this->content = '<pre>' . htmlspecialchars(var_export($variable, true)) . '</pre>';
+    }
+
 }

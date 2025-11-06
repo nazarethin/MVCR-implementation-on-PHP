@@ -1,5 +1,7 @@
 <?php
 
+require_once("view/View.php");
+
 class View {
     public string $title;
     public string $content;
@@ -23,6 +25,7 @@ class View {
     public function prepareTestPage(): void {
         $this->title = "Page de test";
         $this->content = "<p>Ceci est une page de test.</p>";
+        $this->content .= "<p><a href='site.php?action=liste'>Voir la liste des animaux</a></p>";
     }
 
     public function prepareAnimalPage($name, $species): void {

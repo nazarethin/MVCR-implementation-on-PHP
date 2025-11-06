@@ -3,9 +3,13 @@
 require_once("Animal.php");
 
 interface AnimalStorage {
-    // Renvoie un Animal pour un identifiant donné, ou null si inexistant
-    public function read(string $id): ?Animal;
+    // Retourne un Animal ou null
+    public function read($id);
 
-    // Renvoie un tableau associatif id => Animal pour tous les animaux
-    public function readAll(): array;
+    // Retourne un tableau id => Animal
+    public function readAll();
+
+    public function create(Animal $a);
+    public function update($id, Animal $a);
+    public function delete($id);
 }

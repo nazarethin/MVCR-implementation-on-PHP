@@ -10,6 +10,10 @@ class Router {
     public function main(AnimalStorage $storage) {
 
         $view = new View();
+        $view->menu = [
+            "site.php" => "Accueil",
+            "site.php?action=liste" => "Liste des animaux"
+        ];
         $controller = new Controller($view, $storage);
 
         //echo "Hello world";
@@ -20,6 +24,7 @@ class Router {
 
         // Récupérer le paramètre id de l'URL
         $id = $_GET['id'] ?? null;
+        $action = $_GET['action'] ?? null;
 
         if ($id) {
             // S'il y a un id, afficher l'animal correspondant

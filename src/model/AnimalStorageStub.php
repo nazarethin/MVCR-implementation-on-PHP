@@ -14,11 +14,23 @@ class AnimalStorageStub implements AnimalStorage {
         ];
     }
 
-    public function read(string $id): ?Animal {
+    public function read($id) {
         return $this->animals[$id] ?? null;
     }
 
-    public function readAll(): array {
+    public function readAll() {
         return $this->animals;
+    }
+
+    public function create($a) {
+        throw new Exception("Not implemented");
+    }
+
+    public function update($id, $a) {
+        throw new Exception("Not implemented");
+    }
+
+    public function delete($id) {
+        throw new Exception("Not implemented");
     }
 }
