@@ -7,13 +7,24 @@ class Router {
     public function getAnimalURL(string $id): string {
             return "site.php?id=" . urlencode($id);
         }
+
+    public function getAnimalCreationURL(): string {
+        return "site.php?action=nouveau";
+    }
+
+    public function getAnimalSaveURL(): string {
+        return "site.php?action=sauverNouveau";
+    }
+
     public function main(AnimalStorage $storage) {
 
         $view = new View();
-        $view->menu = [
+        $view->menu = array(
             "site.php" => "Accueil",
-            "site.php?action=liste" => "Liste des animaux"
-        ];
+            "site.php?action=liste" => "Liste des animaux",
+            "site.php?action=nouveau" => "Créer un animal"
+        );
+
         $controller = new Controller($view, $storage);
 
         //echo "Hello world";
@@ -40,6 +51,10 @@ class Router {
             $controller->showList($this);
         } elseif ($id !== null) {
             $controller->showInformation($id);
+        } elseif ($action === 'nouveau') {
+            $controller->createNewAnimal($this);
+        } elseif ($action === 'sauverNouveau' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+            $controller->saveNewAnimal($_POST);
         } else {
             $view->prepareTestPage(); // page d'accueil par défaut
         }

@@ -27,6 +27,26 @@ class Controller {
         $this->view->prepareListPage($animals, $router);
     }
 
+    public function createNewAnimal(Router $router): void{
+        $this->view->prepareAnimalCreationPage($router);
+    }
+
+    public function saveNewAnimal(array $data): void{
+        // Extract form data and create a new Animal instance
+        $name = $data['name'] ?? '';
+        $species = $data['species'] ?? '';
+        $age = $data['age'] ?? 0;
+
+        // Create a new Animal instance
+        $animal = new Animal($name, $species, $age);
+
+        // Add the new animal to the storage
+        $id = $this->storage->create($animal);
+
+        // Display the newly created animal using prepareAnimalPage
+        $this->view->prepareAnimalPage($animal);
+    }
+
     function getView(): View {
         return $this->view;
     }

@@ -71,4 +71,20 @@ class View {
         $this->content = '<pre>' . htmlspecialchars(var_export($variable, true)) . '</pre>';
     }
 
+    public function prepareAnimalCreationPage(Router $router): void {
+        $this->title = "Créer un nouvel animal";
+
+        $urlSave = $router->getAnimalSaveURL();
+
+        $this->content = <<<HTML
+    <form action="$urlSave" method="post">
+        <label>Nom : <input type="text" name="name" required></label><br>
+        <label>Espèce : <input type="text" name="species" required></label><br>
+        <label>Âge : <input type="number" name="age" required></label><br>
+        <button type="submit">Créer l'animal</button>
+    </form>
+    HTML;
+    }
+
+
 }
