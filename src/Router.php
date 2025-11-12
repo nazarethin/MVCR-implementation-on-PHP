@@ -25,7 +25,7 @@ class Router {
             "site.php?action=nouveau" => "Créer un animal"
         );
 
-        $controller = new Controller($view, $storage);
+        $controller = new Controller($view, $storage, $this);
 
         //echo "Hello world";
 
@@ -48,7 +48,7 @@ class Router {
         $action = $_GET['action'] ?? null;
 
         if ($action === 'liste') {
-            $controller->showList($this);
+            $controller->showList();
         } elseif ($id !== null) {
             $controller->showInformation($id);
         } elseif ($action === 'nouveau') {

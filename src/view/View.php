@@ -40,11 +40,12 @@ class View {
     }
 
     public function prepareAnimalPage(Animal $animal): void {
-        $this->title = "Page sur " . htmlspecialchars($animal->getName());
-        $this->content = "<p>" . htmlspecialchars($animal->getName()) .
-                         " est un animal de l'espèce " . htmlspecialchars($animal->getSpecies()) .
-                         " et il a " . htmlspecialchars($animal->getAge()) . " ans.</p>";
+        $this->title = "Page sur " . htmlspecialchars($animal->getName(), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
+        $this->content = "<p>" . htmlspecialchars($animal->getName(), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8') .
+                        " est un animal de l'espèce " . htmlspecialchars($animal->getSpecies(), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8') .
+                        " et il a " . $animal->getAge() . " ans.</p>";
     }
+
 
     public function prepareListPage(array $animals, Router $router): void {
         $this->title = "Liste des animaux";
@@ -71,7 +72,7 @@ class View {
         $this->content = '<pre>' . htmlspecialchars(var_export($variable, true)) . '</pre>';
     }
 
-    public function prepareAnimalCreationPage(Router $router): void {
+    public function prepareAnimalCreationPage(Router $router, array $data = [], ?string $error = null): void {
         $this->title = "Créer un nouvel animal";
 
         $urlSave = $router->getAnimalSaveURL();
@@ -84,6 +85,11 @@ class View {
         <button type="submit">Créer l'animal</button>
     </form>
     HTML;
+
+    // Affichage du message d'erreur, s'il y en a un
+    if ($error) {
+        $this->content .= "<p style='color: red;'>Erreur : $error</p>";
+    }
     }
 
 
