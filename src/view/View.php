@@ -72,25 +72,29 @@ class View {
         $this->content = '<pre>' . htmlspecialchars(var_export($variable, true)) . '</pre>';
     }
 
-    public function prepareAnimalCreationPage(Router $router, array $data = [], ?string $error = null): void {
+    public function prepareAnimalCreationPage(Router $router, AnimalBuilder $builder): void {
+        $data = $builder->getData();
+        $error = $builder->getError();
+
+        $name = htmlspecialchars($data[AnimalBuilder::NAME_REF] ?? '', ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
+        $species = htmlspecialchars($data[AnimalBuilder::SPECIES_REF] ?? '', ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
+        $age = htmlspecialchars($data[AnimalBuilder::AGE_REF] ?? '', ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
+
         $this->title = "Créer un nouvel animal";
 
-        $urlSave = $router->getAnimalSaveURL();
+        $this->content = "<h2>Créer un animal</h2>";
+        if ($error) {
+            $this->content .= "<p style='color:red;'>" . htmlspecialchars($error) . "</p>";
+        }
 
-        $this->content = <<<HTML
-    <form action="$urlSave" method="post">
-        <label>Nom : <input type="text" name="name" required></label><br>
-        <label>Espèce : <input type="text" name="species" required></label><br>
-        <label>Âge : <input type="number" name="age" required></label><br>
-        <button type="submit">Créer l'animal</button>
-    </form>
-    HTML;
+        $this->content .= "<form action='" . htmlspecialchars($router->getAnimalSaveURL()) . "' method='POST'>
+            <label>Nom : <input type='text' name='" . AnimalBuilder::NAME_REF . "' value='$name'></label><br>
+            <label>Espèce : <input type='text' name='" . AnimalBuilder::SPECIES_REF . "' value='$species'></label><br>
+            <label>Âge : <input type='number' name='" . AnimalBuilder::AGE_REF . "' value='$age'></label><br>
+            <input type='submit' value='Créer'>
+        </form>";
+    }   
 
-    // Affichage du message d'erreur, s'il y en a un
-    if ($error) {
-        $this->content .= "<p style='color: red;'>Erreur : $error</p>";
-    }
-    }
 
 
 }

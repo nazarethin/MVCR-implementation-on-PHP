@@ -54,7 +54,7 @@ class Router {
         } elseif ($action === 'nouveau') {
             $controller->createNewAnimal($this);
         } elseif ($action === 'sauverNouveau' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-            $controller->saveNewAnimal($_POST);
+            $controller->saveNewAnimal($_POST, $this);
         } else {
             $view->prepareTestPage(); // page d'accueil par défaut
         }

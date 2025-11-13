@@ -3,6 +3,7 @@
 require_once("view/View.php");
 require_once("model/Animal.php");
 require_once("model/AnimalStorage.php");
+require_once("model/AnimalBuilder.php");
 
 class Controller {
     private View $view;
@@ -29,34 +30,22 @@ class Controller {
         $this->view->prepareListPage($animals, $this->router);  // Use $this->router
     }
 
-    public function createNewAnimal(): void{
-        $this->view->prepareAnimalCreationPage($this->router);  // Use $this->router
+    public function createNewAnimal(Router $router): void{
+        $builder = new AnimalBuilder();
+        $this->view->prepareAnimalCreationPage($router, $builder);  // Use $this->router
     }
 
-    public function saveNewAnimal(array $data): void{
-        // Extract form data and create a new Animal instance
-        $name = $data['name'] ?? '';
-        $species = $data['species'] ?? '';
-        $age = $data['age'] ?? 0;
+    public function saveNewAnimal(array $data, Router $router): void{
+        $builder = new AnimalBuilder($data);
 
-        $error = null;
-
-        if(empty($name)){
-            $error = "Le nom de l'animal est obligatoire.";
-        }
-        elseif(empty($species)){
-            $error = "L'espèce de l'animal est obligatoire.";
-        }elseif(!is_numeric($age) || $age <= 0){
-            $error = "L'âge doit être un nombre positif.";
-        }
-
-        if ($error) {
-            $this->view->prepareAnimalCreationPage($this->router, $data, $error);  // Use $this->router
+        if (!$builder->isValid()) {
+            // Renvoie le formulaire avec les erreurs
+            $this->view->prepareAnimalCreationPage($router, $builder);
             return;
         }
 
         // Create a new Animal instance
-        $animal = new Animal($name, $species, $age);
+        $animal = $builder->createAnimal();
 
         // Add the new animal to the storage
         $id = $this->storage->create($animal);
