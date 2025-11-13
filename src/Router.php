@@ -17,7 +17,8 @@ class Router {
     }
 
     public function POSTredirect(string $url, string $feedback): void {
-        // Pour l’instant, on ignore $feedback
+        // Pour l’instant, on ignore $feedback(déjà non)
+        $_SESSION['feedback'] = $feedback;
         header("Location: " . $url, true, 303);
         exit();
     }
@@ -25,12 +26,16 @@ class Router {
 
     public function main(AnimalStorage $storage) {
 
-        $view = new View();
-        $view->menu = array(
-            "site.php" => "Accueil",
-            "site.php?action=liste" => "Liste des animaux",
-            "site.php?action=nouveau" => "Créer un animal"
-        );
+        // Récupérer le feedback stocké (s’il existe)
+        $feedback = $_SESSION['feedback'] ?? null;
+        unset($_SESSION['feedback']); // on l’efface après lecture
+
+        $view = new View($feedback);
+            $view->menu = array(
+                "site.php" => "Accueil",
+                "site.php?action=liste" => "Liste des animaux",
+                "site.php?action=nouveau" => "Créer un animal"
+            );
 
         $controller = new Controller($view, $storage, $this);
 

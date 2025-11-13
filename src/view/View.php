@@ -5,6 +5,11 @@ require_once("model/Animal.php");
 class View {
     public string $title;
     public string $content;
+    public ?string $feedback;
+    
+    public function __construct(?string $feedback = null) {
+        $this->feedback = $feedback;
+    }
 
     // Méthode qui affiche une page HTML complète
     public function render(): void {
@@ -15,6 +20,13 @@ class View {
     <title>" . htmlspecialchars($this->title) . "</title>
 </head>
 <body>";
+
+    // Feedback message (if any)
+    if (!empty($this->feedback)) {
+        echo "<div style='background-color: #dff0d8; padding: 10px; border-radius: 5px;'>
+                " . htmlspecialchars($this->feedback) . "
+                </div>";
+    }
 
     // Display menu
     if (!empty($this->menu)) {
