@@ -16,6 +16,13 @@ class Router {
         return "site.php?action=sauverNouveau";
     }
 
+    public function POSTredirect(string $url, string $feedback): void {
+        // Pour l’instant, on ignore $feedback
+        header("Location: " . $url, true, 303);
+        exit();
+    }
+
+
     public function main(AnimalStorage $storage) {
 
         $view = new View();

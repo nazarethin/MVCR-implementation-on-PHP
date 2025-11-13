@@ -51,7 +51,7 @@ class Controller {
         $id = $this->storage->create($animal);
 
         // Display the newly created animal using prepareAnimalPage
-        $this->view->prepareAnimalPage($animal);
+        $this->view->displayAnimalCreationSuccess($id);
     }
 
     function getView(): View {

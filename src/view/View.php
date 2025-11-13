@@ -93,7 +93,13 @@ class View {
             <label>Âge : <input type='number' name='" . AnimalBuilder::AGE_REF . "' value='$age'></label><br>
             <input type='submit' value='Créer'>
         </form>";
-    }   
+    }
+    
+    public function displayAnimalCreationSuccess(string $id): void {
+        global $router;
+        $router->POSTredirect($router->getAnimalURL($id), "Animal ajouté avec succès !");
+    }
+
 
 
 
