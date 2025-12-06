@@ -52,9 +52,19 @@ class View {
     }
 
     public function prepareAnimalPage(Animal $animal): void {
-        $this->title = "Page sur " . htmlspecialchars($animal->getName(), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
-        $this->content = "<p>" . htmlspecialchars($animal->getName(), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8') .
-                        " est un animal de l'espèce " . htmlspecialchars($animal->getSpecies(), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8') .
+        $this->title = "Page sur " . htmlspecialchars($animal->getName());
+        
+        $this->content = "";
+        
+        // Affichage de l'image si elle existe
+        if ($animal->getImage()) {
+            // On suppose que les images sont dans le dossier 'upload'
+            $imagePath = "upload/" . htmlspecialchars($animal->getImage());
+            $this->content .= "<img src='$imagePath' alt='Image de l animal' style='max-width:300px; display:block; margin-bottom:20px;'>";
+        }
+
+        $this->content .= "<p>" . htmlspecialchars($animal->getName()) .
+                        " est un animal de l'espèce " . htmlspecialchars($animal->getSpecies()) .
                         " et il a " . $animal->getAge() . " ans.</p>";
     }
 
@@ -99,10 +109,11 @@ class View {
             $this->content .= "<p style='color:red;'>" . htmlspecialchars($error) . "</p>";
         }
 
-        $this->content .= "<form action='" . htmlspecialchars($router->getAnimalSaveURL()) . "' method='POST'>
+        $this->content .= "<form action='" . htmlspecialchars($router->getAnimalSaveURL()) . "' method='POST' enctype='multipart/form-data'>
             <label>Nom : <input type='text' name='" . AnimalBuilder::NAME_REF . "' value='$name'></label><br>
             <label>Espèce : <input type='text' name='" . AnimalBuilder::SPECIES_REF . "' value='$species'></label><br>
             <label>Âge : <input type='number' name='" . AnimalBuilder::AGE_REF . "' value='$age'></label><br>
+            <label>Image : <input type='file' name='image'></label><br>
             <input type='submit' value='Créer'>
         </form>";
     }

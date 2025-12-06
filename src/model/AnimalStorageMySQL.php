@@ -1,10 +1,8 @@
 <?php
-
-require_once('model/AnimalStorage.php');
-require_once('model/Animal.php');
+require_once("model/Animal.php");
+require_once("model/AnimalStorage.php");
 
 class AnimalStorageMySQL implements AnimalStorage {
-
     private PDO $pdo;
 
     public function __construct(PDO $pdo) {
@@ -12,69 +10,51 @@ class AnimalStorageMySQL implements AnimalStorage {
     }
 
     public function read($id) {
-        // Protection contre injection SQL : Utilisation de :id
         $stmt = $this->pdo->prepare("SELECT * FROM animals WHERE id = :id");
         $stmt->execute([':id' => $id]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
         
-        $data = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if ($data) {
-            return new Animal($data['name'], $data['species'], (int)$data['age']);
+        if ($row) {
+            return new Animal($row['name'], $row['species'], (int)$row['age'], $row['image']);
         }
-
         return null;
     }
 
     public function readAll() {
         $stmt = $this->pdo->query("SELECT * FROM animals");
         $animals = [];
-        
-        while ($data = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            // CORRECTION CRITIQUE ICI :
-            // On utilise l'ID de la base de données ($data['id']) comme clé du tableau
-            // au lieu de laisser PHP mettre 0, 1, 2...
-            $animals[$data['id']] = new Animal($data['name'], $data['species'], (int)$data['age']);
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $animals[$row['id']] = new Animal($row['name'], $row['species'], (int)$row['age'], $row['image']);
         }
-
         return $animals;
     }
 
     public function create(Animal $a) {
-        // Requête préparée (INSERT)
-        $query = "INSERT INTO animals (name, species, age) VALUES (:name, :species, :age)";
+        $query = "INSERT INTO animals (name, species, age, image) VALUES (:name, :species, :age, :image)";
         $stmt = $this->pdo->prepare($query);
-        
         $stmt->execute([
             ':name' => $a->getName(),
             ':species' => $a->getSpecies(),
-            ':age' => $a->getAge()
+            ':age' => $a->getAge(),
+            ':image' => $a->getImage()
         ]);
-
-        // Retourne l'ID créé par la base de données
         return $this->pdo->lastInsertId();
     }
 
     public function update($id, Animal $a) {
-        // Requête préparée (UPDATE)
-        $query = "UPDATE animals SET name=:name, species=:species, age=:age WHERE id=:id";
+        $query = "UPDATE animals SET name=:name, species=:species, age=:age, image=:image WHERE id=:id";
         $stmt = $this->pdo->prepare($query);
-        
-        // bindValue est utile si on veut forcer le type, mais execute(array) suffit souvent
-        $success = $stmt->execute([
+        return $stmt->execute([
             ':name' => $a->getName(),
             ':species' => $a->getSpecies(),
             ':age' => $a->getAge(),
+            ':image' => $a->getImage(),
             ':id' => $id
         ]);
-        
-        return $success;
     }
 
     public function delete($id) {
-        // Requête préparée (DELETE)
-        $query = "DELETE FROM animals WHERE id=:id";
-        $stmt = $this->pdo->prepare($query);
-        
+        $stmt = $this->pdo->prepare("DELETE FROM animals WHERE id=:id");
         return $stmt->execute([':id' => $id]);
     }
 }
