@@ -28,7 +28,7 @@ class View {
                 </div>";
     }
 
-    // Display menu
+    // Afficher menu
     if (!empty($this->menu)) {
         echo "<nav><ul>";
         foreach ($this->menu as $url => $text) {
@@ -37,7 +37,7 @@ class View {
         echo "</ul></nav>";
     }
 
-    // Display page content
+    // Afficher la page de contenu
     echo "<h1>" . htmlspecialchars($this->title) . "</h1>
           <div>" . $this->content . "</div>
 </body>
@@ -109,13 +109,36 @@ class View {
             $this->content .= "<p style='color:red;'>" . htmlspecialchars($error) . "</p>";
         }
 
+        // Note : enctype pour upload
         $this->content .= "<form action='" . htmlspecialchars($router->getAnimalSaveURL()) . "' method='POST' enctype='multipart/form-data'>
             <label>Nom : <input type='text' name='" . AnimalBuilder::NAME_REF . "' value='$name'></label><br>
             <label>Espèce : <input type='text' name='" . AnimalBuilder::SPECIES_REF . "' value='$species'></label><br>
             <label>Âge : <input type='number' name='" . AnimalBuilder::AGE_REF . "' value='$age'></label><br>
-            <label>Image : <input type='file' name='image'></label><br>
+            
+            <label>Image : 
+                <input type='file' name='image' id='image_input' accept='image/*'>
+            </label><br>
+            
+            <img id='image_preview' src='#' alt='Aperçu de l image' style='display:none; max-width: 200px; margin-top: 10px; border: 1px solid #ccc; padding: 5px;' />
+            <br>
+
             <input type='submit' value='Créer'>
         </form>";
+
+        // --- JavaScript ---
+        $this->content .= "
+        <script>
+            // Listen for changes on the file input
+            document.getElementById('image_input').onchange = function(evt) {
+                const [file] = this.files;
+                if (file) {
+                    // Create a temporary URL for the selected file
+                    const preview = document.getElementById('image_preview');
+                    preview.src = URL.createObjectURL(file);
+                    preview.style.display = 'block'; // Show the image
+                }
+            };
+        </script>";
     }
     
     public function displayAnimalCreationSuccess(string $id): void {

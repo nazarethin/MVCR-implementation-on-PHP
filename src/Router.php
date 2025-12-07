@@ -39,12 +39,6 @@ class Router {
 
         $controller = new Controller($view, $storage, $this);
 
-        //echo "Hello world";
-
-        //$view->prepareTestPage();
-
-        //$view->prepareAnimalPage("Médor", "chien");
-
         // Récupérer le paramètre id de l'URL
         $id = $_GET['id'] ?? null;
         $action = $_GET['action'] ?? null;
